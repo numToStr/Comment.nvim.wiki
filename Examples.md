@@ -40,3 +40,17 @@ map('n', '<Leader>c', '<cmd>set operatorfunc=v:lua.__toggle_contextual<CR>g@')
 map('x', '<Leader>c', '<cmd>set operatorfunc=v:lua.__toggle_contextual<CR>g@')
 
 ```
+
+### Move cursor to the beginning of the next line after comment
+
+```lua
+require('Comment').setup {
+    post_hook = function(ctx)
+        local r,c = unpack(vim.api.nvim_win_get_cursor(0))
+        local rc = vim.api.nvim_buf_line_count(0)
+        if rc > r then
+            vim.api.nvim_win_set_cursor(0, {r+1,0})
+        end
+    end,
+}
+```
