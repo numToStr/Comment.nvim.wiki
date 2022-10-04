@@ -46,9 +46,9 @@ map('x', '<Leader>c', '<cmd>set operatorfunc=v:lua.__toggle_contextual<CR>g@')
 ```lua
 require('Comment').setup {
     post_hook = function(ctx)
-        local r,c = unpack(vim.api.nvim_win_get_cursor(0))
-        local rc = vim.api.nvim_buf_line_count(0)
-        if rc > r then
+        local r = unpack(vim.api.nvim_win_get_cursor(0))
+        local rcnt = vim.api.nvim_buf_line_count(0)
+        if rcnt > r then
             vim.api.nvim_win_set_cursor(0, {r+1,0})
         end
     end,
