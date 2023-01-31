@@ -4,9 +4,10 @@
 Bind a single key that selects between single and multiline comment styles based on the current context:
 
 ```lua
--- numToStr 2021
 function _G.__toggle_contextual(vmode)
-    local cfg = A.get_config()
+    local cfg = require('Comment.config'):get()
+    local U = require('Comment.utils')
+    local Op = require('Comment.opfunc')
     local range = U.get_region(vmode)
     local same_line = range.srow == range.erow
 
@@ -14,7 +15,7 @@ function _G.__toggle_contextual(vmode)
         cmode = U.cmode.toggle,
         range = range,
         cmotion = U.cmotion[vmode] or U.cmotion.line,
-        ctype = same_line and U.ctype.line or U.ctype.block,
+        ctype = same_line and U.ctype.linewise or U.ctype.blockwise,
     }
 
     local lcs, rcs = U.parse_cstr(cfg, ctx)
@@ -38,7 +39,6 @@ end
 
 map('n', '<Leader>c', '<cmd>set operatorfunc=v:lua.__toggle_contextual<CR>g@')
 map('x', '<Leader>c', '<cmd>set operatorfunc=v:lua.__toggle_contextual<CR>g@')
-
 ```
 
 ### Move cursor to the beginning of the next line after comment
