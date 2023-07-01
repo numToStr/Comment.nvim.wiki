@@ -54,3 +54,15 @@ require('Comment').setup {
     end,
 }
 ```
+
+### Yank Comments
+
+Copies text to the clipboard before Comment.nvim modifies the lines.
+This is useful while debugging for referencing the previous version of the code.
+
+```lua
+pre_hook = function(ctx)
+  local lines = require("Comment.utils").get_lines(ctx.range)
+  vim.fn.setreg("+", lines)
+end,
+```
