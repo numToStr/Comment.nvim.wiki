@@ -66,3 +66,21 @@ pre_hook = function(ctx)
   vim.fn.setreg("+", lines)
 end,
 ```
+
+### Leader-Prefixed Commenting
+
+Below maps `<leader>` + `/` to be a linewise comment if you're in normal mode, and a blockwise comment if you're in visual mode.
+
+The visual-mode blockwise comment works for any visual selection, even inline words.
+
+```lua
+map("n", "<leader>/", function()
+  vim.api.nvim_feedkeys("gcc", "x", true)
+end, { desc = "Toggle Line Comment" })
+
+map("v", "<leader>/", function()
+  vim.api.nvim_feedkeys("gb", "v", true)
+end, { desc = "Toggle Line Comment" })
+```
+
+Additional mappings for `o`/`a`/etc functionality with <leader>-prefix can be easily supported by making use of **two** keys after the <leader> key (as opposed to the singular `/`) and referring to the [Usage](https://github.com/numToStr/Comment.nvim?tab=readme-ov-file#-usage) section of the README for what keys to feed in.
